@@ -67,6 +67,7 @@ body {
 .sans, h2.part-label, dt, .meta, .map, th, .label {
   font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+:root { --rule-strong: color-mix(in srgb, var(--rule) 62%, var(--ink-soft)); }
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.18em; }
 a:hover { text-decoration-color: currentColor; }
 a:focus-visible { outline: 2px solid var(--p1); outline-offset: 3px; border-radius: 2px; }
@@ -130,7 +131,7 @@ header.course { padding: 4rem 0 2.5rem; }
 .map .weeks a:hover { background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
 
 /* Overview */
-.overview { display: grid; gap: 2.5rem; padding: 3rem 0; border-top: 1px solid var(--rule); }
+.overview { display: grid; gap: 2.5rem; padding: 3rem 0; border-top: 1.5px solid var(--rule-strong); }
 .overview > * { min-width: 0; }
 @media (min-width: 900px) { .overview { grid-template-columns: 15rem 1fr; gap: 4rem; } }
 .overview aside dl { margin: 0; }
@@ -149,7 +150,7 @@ h3 { font-size: 1.35rem; line-height: 1.3; font-weight: 600; margin: 2rem 0 0.6r
 .prose .when { font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; color: var(--ink-soft); margin: 0 0 0.75rem; }
 .due { font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; border-left: 3px solid var(--c); padding: 0.15rem 0 0.15rem 0.75rem; margin: -0.4rem 0 1.1rem; }
 .week .dates { font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--c); margin: -0.6rem 0 1rem; }
-.interlude { border-top: 1px solid var(--rule); padding: 1.5rem 0 1.5rem 6.25rem; font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; }
+.interlude { border-top: 1px solid var(--rule-strong); padding: 1.5rem 0 1.5rem 6.25rem; font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; }
 .interlude p { margin: 0 0 0.4rem; max-width: 44rem; }
 .interlude p:last-child { margin-bottom: 0; }
 @media (max-width: 560px) { .interlude { padding-left: 0; } main .deadline { margin-left: 0; grid-template-columns: 3.6rem 1fr; gap: 0.9rem; padding: 0.9rem 1rem 1rem; } }
@@ -172,7 +173,7 @@ tfoot td { font-weight: 600; border-bottom: none; }
 
 /* Schedule */
 .schedule { padding: 1rem 0 4rem; }
-.part { --c: var(--p1); margin-top: 3.5rem; }
+.part { --c: var(--p1); margin-top: 4rem; }
 .part[data-part="2"] { --c: var(--p2); }
 .part[data-part="3"] { --c: var(--p3); }
 .part-head { border-left: 6px solid var(--c); padding: 0.25rem 0 0.25rem 1.25rem; margin-bottom: 1rem; }
@@ -180,7 +181,7 @@ tfoot td { font-weight: 600; border-bottom: none; }
 .part-head h2 { margin: 0 0 0.4rem; }
 .part-head p { margin: 0; color: var(--ink-soft); max-width: 44rem; }
 
-.week { display: grid; grid-template-columns: 5.25rem 1fr; gap: 0 1rem; padding: 2rem 0; border-top: 1px solid var(--rule); }
+.week { display: grid; grid-template-columns: 5.25rem 1fr; gap: 0 1rem; padding: 2.25rem 0; border-top: 1px solid var(--rule-strong); }
 .week:first-of-type { border-top: none; }
 .week .n {
   font-size: 3.4rem;
@@ -243,12 +244,37 @@ p .tag { margin-left: 0; }
 .discuss > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .discuss > summary .count { font-weight: 400; opacity: 0.8; }
 .discuss[open] > summary { margin-bottom: 0.3rem; }
+.optional { margin: -0.4rem 0 1.25rem 1.5rem; }
+@media (max-width: 520px) { .optional { margin-left: 1rem; } }
+.optional + .optional { margin-top: -0.6rem; }
+.optional > summary { font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.8rem; font-weight: 600; color: #A86B00; cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0; user-select: none; }
+.optional > summary::-webkit-details-marker { display: none; }
+.optional > summary .count { font-weight: 500; opacity: 0.75; }
+.optional > summary::before { content: ""; width: 0.45rem; height: 0.45rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s ease; margin-right: 0.1rem; }
+.optional[open] > summary::before { transform: rotate(45deg); }
+.optional[open] > summary { margin-bottom: 0.35rem; }
+.optional > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+.optional > .readings { margin-bottom: 0; }
+.optional.media > summary { color: #1E7C7A; }
+.optional.media .readings dt.watch, .optional.media .readings dt.watch + dd { margin-left: 0; }
+.optional.media dd .item { display: block; }
+.optional.media dd .item + .item { margin-top: 0.7rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .optional > summary { color: #E8B75A; } :root:not([data-theme="light"]) .optional.media > summary { color: #6FC8C4; } }
+:root[data-theme="dark"] .optional > summary { color: #E8B75A; }
+:root[data-theme="dark"] .optional.media > summary { color: #6FC8C4; }
+@keyframes summary-nudge {
+  0%, 50%, 100% { transform: translateX(0) rotate(-45deg); }
+  25%, 75% { transform: translateX(3px) rotate(-45deg); }
+}
+details:not([open]) > summary.hint::before { animation: summary-nudge 1.2s ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) { .optional > summary::before { transition: none; } details > summary.hint::before { animation: none; } }
+@media print { .optional > summary::before, .optional > summary .count { display: none; } }
 @media (prefers-reduced-motion: reduce) { .discuss > summary::before { transition: none; } }
 @media print { .discuss > summary::before, .discuss > summary .count { display: none; } }
 .discuss ol { margin: 0; padding-left: 1.25rem; }
 .discuss li { margin-bottom: 0.35rem; }
 .week .choice { font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; margin: 0 0 0.9rem; }
-.week .set { font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--c); margin: 1.1rem 0 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--rule); }
+.week .set { font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--c); margin: 1.1rem 0 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--rule-strong); width: fit-content; }
 .discuss .qset { font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.8rem; font-style: italic; color: var(--ink-soft); margin: 0.7rem 0 0.2rem; }
 @media (max-width: 560px) {
   .week { grid-template-columns: 1fr; }
@@ -256,7 +282,7 @@ p .tag { margin-left: 0; }
 }
 
 /* Policies */
-.policies { padding: 3rem 0 1.5rem; border-top: 1px solid var(--rule); }
+.policies { padding: 3rem 0 1.5rem; border-top: 1.5px solid var(--rule-strong); }
 .policies .cols { display: grid; gap: 0 3rem; }
 @media (min-width: 900px) { .policies .cols { grid-template-columns: 1fr 1fr; } }
 .policies h3 { margin-top: 1.5rem; }
@@ -297,6 +323,39 @@ footer p { margin: 0; }
 .week .extras .readings dt.watch, .week .extras .readings dt.watch + dd { margin-left: 0; }
 .keydates li { grid-template-columns: 5.25rem 1fr; }
 @media print { .fill { background: none; border-bottom: 1px dashed #000; } }
+
+/* Side rail: the course map in vertical form, shown once the schedule begins */
+.rail { position: fixed; top: 50%; right: calc(0.75rem + env(safe-area-inset-right, 0px)); z-index: 20; transform: translate(0.6rem, -50%); opacity: 0; visibility: hidden; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s; display: flex; flex-direction: column; gap: 0.55rem; font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; max-height: calc(100vh - 2rem); overflow-y: auto; }
+.rail.on { opacity: 0.25; visibility: visible; transform: translate(0, -50%); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s; }
+.rail.on:hover, .rail.on:focus-within { opacity: 1; }
+.rail-group[data-part="1"] { --c: var(--p1); }
+.rail-group[data-part="2"] { --c: var(--p2); }
+.rail-group[data-part="3"] { --c: var(--p3); }
+.rail-group { display: flex; flex-direction: column; gap: 0.2rem; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.rail a { text-decoration: none; color: var(--ink-soft); }
+.rail-part { font-size: 0.72rem; font-weight: 600; color: var(--c) !important; white-space: nowrap; padding: 0 0.1rem; }
+.rail ol a { display: flex; align-items: baseline; gap: 0.4rem; background: var(--surface); border-left: 3px solid var(--c); padding: 0.18rem 0.5rem 0.2rem 0.4rem; font-size: 0.72rem; line-height: 1.2; white-space: nowrap; }
+.rail ol a b { font-size: 0.8rem; font-weight: 600; color: var(--ink); min-width: 1.1rem; }
+.rail ol a:hover { background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
+.rail a[aria-current="true"] { background: var(--c); color: var(--surface); }
+.rail a[aria-current="true"] b { color: var(--surface); }
+.rail-part[aria-current="true"] { background: none; text-decoration: underline; text-underline-offset: 0.2em; }
+.rail a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.rail .short { display: none; }
+/* Narrower screens: numbers only, as a slim strip */
+@media (max-width: 1239px) {
+  .rail .full { display: none; }
+  .rail .short { display: inline; }
+  .rail-part { text-align: center; font-size: 0.66rem; }
+  .rail ol a { justify-content: center; padding: 0.18rem 0.3rem; min-width: 1.9rem; }
+  .rail ol a b { min-width: 0; }
+}
+@media (max-height: 640px) { .rail { gap: 0.3rem; } .rail ol a { padding-top: 0.08rem; padding-bottom: 0.08rem; } }
+@media (max-width: 899px) { .part { padding-right: 2.9rem; } }
+@media (max-width: 759px) { .rail { right: calc(0.25rem + env(safe-area-inset-right, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .rail, .rail.on { transition: none; } }
+@media print { .rail { display: none !important; } }
 </style>
 </head>
 <body>
@@ -349,7 +408,7 @@ footer p { margin: 0; }
   <div class="group" data-part="1">
     <span class="group-name">Part I: Assistance</span>
     <div class="weeks">
-      <a href="#week-1"><b>1</b>Failed states</a>
+      <a href="#week-1"><b>1</b>Failure</a>
       <a href="#week-2"><b>2</b>Institutions</a>
       <a href="#week-3"><b>3</b>Aid</a>
       <a href="#week-4"><b>4</b>Reform</a>
@@ -361,7 +420,7 @@ footer p { margin: 0; }
     <span class="group-name">Part II: Intervention</span>
     <div class="weeks">
       <a href="#week-7"><b>7</b>Force</a>
-      <a href="#week-8"><b>8</b>Charter cities</a>
+      <a href="#week-8"><b>8</b>Cities</a>
       <a href="#week-9"><b>9</b>Sovereignty</a>
       <a href="#week-10"><b>10</b>Trusteeship</a>
       <a href="#week-11"><b>11</b>Democracy</a>
@@ -371,7 +430,7 @@ footer p { margin: 0; }
     <span class="group-name">Part III: Alternatives</span>
     <div class="weeks">
       <a href="#week-12"><b>12</b>China</a>
-      <a href="#week-13"><b>13</b>Let them fail?</a>
+      <a href="#week-13"><b>13</b>Recovery</a>
     </div>
   </div>
 </nav>
@@ -467,7 +526,7 @@ footer p { margin: 0; }
   <div class="cols">
     <div>
       <h3>Readings</h3>
-      <p>Complete all the readings for each session before class. Everything except the <span class="lbl opt">Optional</span> entries is required. Readings are available through e-Reserves and the Resources tab on our Classes site, and every title below is also a link. Readings tagged <span class="tag free">Free</span> are open to anyone. For readings tagged <span class="tag lib">NYU Libraries</span>, click the tag to open the reading in the NYU Libraries catalog, then sign in with your NetID. Readings tagged <span class="tag classic">Classic</span> are older works, from the 1970s to the 1990s, that first set out debates we study. Each week also offers optional extras: a recent talk or video under <span class="lbl watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</span>, of 20 minutes or less, and a podcast episode from the past three years under <span class="lbl watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</span>, of an hour or less.</p>
+      <p>Complete all the readings for each session before class. Everything except the <span class="lbl opt">Optional</span> entries is required. Readings are available through e-Reserves and the Resources tab on our Classes site, and every title below is also a link. Readings tagged <span class="tag free">Free</span> are open to anyone. For readings tagged <span class="tag lib">NYU Libraries</span>, click the tag to open the reading in the NYU Libraries catalog, then sign in with your NetID. Readings tagged <span class="tag classic">Classic</span> are older works, from the 1970s to the 1990s, that first set out debates we study. Each week also offers optional extras under <span class="lbl watch">Multimedia</span>: a recent talk or video under <span class="lbl watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</span>, of 20 minutes or less, and a podcast episode from the past three years under <span class="lbl watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</span>, of an hour or less.</p>
       <p>Links sometimes break. If a reading won’t open, search for it on the NYU Libraries site, which should show you the updated link. If that doesn’t work, email me as soon as possible.</p>
     </div>
     <div>
@@ -505,25 +564,30 @@ footer p { margin: 0; }
 <dl class="readings">
   <dt>Scholarly reading</dt>
   <dd>Robert I. Rotberg, “<a href="https://www.jstor.org/stable/10.7864/j.ctvbd8j54.4?seq=1">Failed States, Collapsed States, Weak States</a>,” in <i>State Failure and State Weakness in a Time of Terror</i>, ed. Robert I. Rotberg (Washington, DC: Brookings Institution Press, 2003). <a class="alt" href="https://www.brookings.edu/wp-content/uploads/2016/07/statefailureandstateweaknessinatimeofterror_chapter.pdf">Free copy</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>“<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,After%20years%20of%20despair%20Haiti%20has%20a%20sliver%20of%20hope%20Economist&amp;vid=01NYU_INST:NYU">After Years of Despair, Haiti Has a Sliver of Hope</a>.” <i>The Economist</i>, February 5, 2026. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,After%20years%20of%20despair%20Haiti%20has%20a%20sliver%20of%20hope%20Economist&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Popular reading</dt>
+    <dd>“<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,After%20years%20of%20despair%20Haiti%20has%20a%20sliver%20of%20hope%20Economist&amp;vid=01NYU_INST:NYU">After Years of Despair, Haiti Has a Sliver of Hope</a>.” <i>The Economist</i>, February 5, 2026. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,After%20years%20of%20despair%20Haiti%20has%20a%20sliver%20of%20hope%20Economist&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, January 27</h4>
 <dl class="readings">
   <dt>Scholarly reading</dt>
   <dd>Daron Acemoglu &amp; James A. Robinson, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780307719218&amp;vid=01NYU_INST:NYU">Why Nations Fail: The Origins of Power, Prosperity, and Poverty</a></i> (New York: Crown, 2012). Read only: in chapter 1, the sections “The Economics of the Rio Grande” and “Toward a Theory of World Inequality”; in chapter 2, the sections “The Geography Hypothesis” and “The Culture Hypothesis”; and all of chapter 3. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780307719218&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(2)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd>Johnny Harris, “<a href="https://www.youtube.com/watch?v=4WvKeYuwifc">Divided Island: How Haiti and the DR Became Two Worlds</a>.” Vox, October 17, 2017, 16 min.</dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><i>Nobel Prize Conversations</i>, “<a href="https://www.nobelprize.org/prizes/economic-sciences/2024/acemoglu/podcast">Daron Acemoglu</a>,” June 4, 2025, 35 min.</dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">5 questions</span></summary>
+      <summary>For discussion <span class="count">(5 questions)</span></summary>
       <ol>
         <li>Rotberg sorts states into weak, failing, failed, and collapsed. What separates these categories, and which goods does he think a state must provide before all others?</li>
         <li>Acemoglu and Robinson open with the city of Nogales, which is split between the United States and Mexico. What do they think explains the difference in wealth between its two halves?</li>
@@ -543,9 +607,14 @@ footer p { margin: 0; }
 <dl class="readings">
   <dt>Scholarly reading</dt>
   <dd>Acemoglu &amp; Robinson, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780307719218&amp;vid=01NYU_INST:NYU">Why Nations Fail</a></i>, chapter 14 (the sections on Botswana and China) and chapter 15. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780307719218&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Joe Studwell, <i><a href="https://groveatlantic.com/book/how-africa-works/">How Africa Works: Success and Failure on the World’s Last Developmental Frontier</a></i> (New York: Atlantic Monthly Press, 2026), chapter 4, “Botswana: Meritocracy Without a Vision.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780802158437&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Popular reading</dt>
+    <dd>Joe Studwell, <i><a href="https://groveatlantic.com/book/how-africa-works/">How Africa Works: Success and Failure on the World’s Last Developmental Frontier</a></i> (New York: Atlantic Monthly Press, 2026), chapter 4, “Botswana: Meritocracy Without a Vision.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780802158437&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, February 3</h4>
 <dl class="readings">
   <dt>Scholarly reading, counterpoint to Acemoglu &amp; Robinson</dt>
@@ -554,24 +623,29 @@ footer p { margin: 0; }
   <dd>Arvind Subramanian, “<a href="https://www.the-american-interest.com/2012/10/30/which-nations-failed/">Which Nations Failed?</a>” <i>The American Interest</i>, October 30, 2012. <span class="tag free">Free</span></dd>
   <dt>Scholarly reading, counterpoint to Acemoglu &amp; Robinson</dt>
   <dd>Francis Fukuyama, “<a href="https://www.the-american-interest.com/2012/03/26/acemoglu-and-robinson-on-why-nations-fail/">Acemoglu and Robinson on Why Nations Fail</a>.” <i>The American Interest</i>, March 26, 2012. <span class="tag free">Free</span></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Justin Yifu Lin, Zitong Zhang &amp; Yuxuan Liu, “<a href="https://www.tandfonline.com/doi/full/10.1080/17538963.2025.2489877">Institution vs. Strategy: The Determinant of Development Success or Failure</a>.” <i>China Economic Journal</i> 18, no. 2 (2025): 157–185. Read sections 1, 2, and 5.</dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Duncan Green, “<a href="https://blogs.lse.ac.uk/internationaldevelopment/2024/10/18/are-we-allowed-to-be-unimpressed-by-nobel-prize-winners-hope-so/">Are We Allowed to Be Unimpressed by Nobel Prize Winners? Hope So</a>.” <i>LSE International Development Blog</i>, October 18, 2024. <span class="tag free">Free</span></dd>
-  <dd>Dylan Matthews, “<a href="https://www.vox.com/future-perfect/378007/nobel-economics-acemoglu-johnson-robinson-institutions">Why Some Economists Are Skeptical of This Year’s Nobelists</a>.” <i>Vox</i>, October 16, 2024. <span class="tag free">Free</span></dd>
-  <dd>“<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20world%E2%80%99s%20most%20influential%20economist%20is%20oddly%20unconvincing%20Economist%20Acemoglu&amp;vid=01NYU_INST:NYU">The World’s Most Influential Economist Is Oddly Unconvincing</a>.” <i>The Economist</i>, August 17, 2026. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20world%E2%80%99s%20most%20influential%20economist%20is%20oddly%20unconvincing%20Economist%20Acemoglu&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(4)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Justin Yifu Lin, Zitong Zhang &amp; Yuxuan Liu, “<a href="https://www.tandfonline.com/doi/full/10.1080/17538963.2025.2489877">Institution vs. Strategy: The Determinant of Development Success or Failure</a>.” <i>China Economic Journal</i> 18, no. 2 (2025): 157–185. Read sections 1, 2, and 5.</dd>
+    <dt>Popular reading</dt>
+    <dd>Duncan Green, “<a href="https://blogs.lse.ac.uk/internationaldevelopment/2024/10/18/are-we-allowed-to-be-unimpressed-by-nobel-prize-winners-hope-so/">Are We Allowed to Be Unimpressed by Nobel Prize Winners? Hope So</a>.” <i>LSE International Development Blog</i>, October 18, 2024. <span class="tag free">Free</span></dd>
+    <dd>Dylan Matthews, “<a href="https://www.vox.com/future-perfect/378007/nobel-economics-acemoglu-johnson-robinson-institutions">Why Some Economists Are Skeptical of This Year’s Nobelists</a>.” <i>Vox</i>, October 16, 2024. <span class="tag free">Free</span></dd>
+    <dd>“<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20world%E2%80%99s%20most%20influential%20economist%20is%20oddly%20unconvincing%20Economist%20Acemoglu&amp;vid=01NYU_INST:NYU">The World’s Most Influential Economist Is Oddly Unconvincing</a>.” <i>The Economist</i>, August 17, 2026. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20world%E2%80%99s%20most%20influential%20economist%20is%20oddly%20unconvincing%20Economist%20Acemoglu&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(3)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd><span class="item">Blavatnik School of Government, <i>Policy Matters</i>, “<a href="https://www.youtube.com/watch?v=zUf7dirW7NY">Gambling on Development: Why Some Countries Win and Others Lose</a>.” Stefan Dercon in conversation with Kate Orkin, April 28, 2022.</span><span class="item">Federal Reserve Bank of St. Louis, <i>Dialogue with the Fed</i>, “<a href="https://www.stlouisfed.org/dialogue-with-the-fed/chinas-industrial-revolution-past-present-future">China’s Industrial Revolution: Past, Present, Future</a>.” Yi Wen, November 1, 2015, about 2 hr. Watch 24:57 to 31:00 (6 min), his critique of the institutional theory.</span></dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><i>The Great Antidote</i>, “<a href="https://www.adamsmithworks.org/podcasts/great-antidote-henderson-nobel-november-2024">David Henderson on the 2024 Nobel Prize in Economics</a>,” Liberty Fund, November 8, 2024, 46 min.</dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">6 questions</span></summary>
+      <summary>For discussion <span class="count">(6 questions)</span></summary>
       <ol>
         <li>Acemoglu and Robinson present Botswana as a country that broke out of extractive institutions. What made this possible, and could other countries follow the same path?</li>
         <li>In chapter 15, Acemoglu and Robinson argue that outsiders cannot engineer prosperity, whether through foreign aid or through expert advice to governments. Why are they so skeptical, and does their skepticism follow from their theory?</li>
@@ -595,37 +669,47 @@ footer p { margin: 0; }
   <dd>Peter Singer, “<a href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_jstor_primary_2265052">Famine, Affluence, and Morality</a>.” <i>Philosophy &amp; Public Affairs</i> 1, no. 3 (1972): 229–243. <span class="tag classic">Classic</span><a class="tag lib" href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_jstor_primary_2265052" title="Open in NYU Libraries">NYU Libraries</a></dd>
   <dt>Scholarly reading</dt>
   <dd>Peter Singer, <i><a href="https://www.thelifeyoucansave.org/book/">The Life You Can Save: How to Do Your Part to End World Poverty</a></i>, 10th anniversary ed. (The Life You Can Save, 2019; first published 2009), chapters 6, 7, and 9. <span class="tag free">Free</span></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Paul Collier, <i><a href="https://www.hachettebookgroup.com/titles/paul-collier/left-behind/9781541703094/">Left Behind: A New Economics for Neglected Places</a></i> (New York: PublicAffairs, 2024), chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781541703094&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Duncan Green, “<a href="https://blogs.lse.ac.uk/lsereviewofbooks/2022/09/14/book-review-gambling-on-development-why-some-countries-win-and-others-lose-by-stefan-dercon/">Book Review: Gambling on Development: Why Some Countries Win and Others Lose by Stefan Dercon</a>.” <i>LSE Review of Books</i>, September 14, 2022. <span class="tag free">Free</span></dd>
-  <dd>“<a href="https://www.economist.com/briefing/2022/11/17/what-sam-bankman-frieds-downfall-means-for-effective-altruism">What Sam Bankman-Fried’s Downfall Means for Effective Altruism</a>.” <i>The Economist</i>, November 17, 2022. </dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(3)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Paul Collier, <i><a href="https://www.hachettebookgroup.com/titles/paul-collier/left-behind/9781541703094/">Left Behind: A New Economics for Neglected Places</a></i> (New York: PublicAffairs, 2024), chapter 1, “On the Cusp.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781541703094&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+    <dt>Popular reading</dt>
+    <dd>Duncan Green, “<a href="https://blogs.lse.ac.uk/lsereviewofbooks/2022/09/14/book-review-gambling-on-development-why-some-countries-win-and-others-lose-by-stefan-dercon/">Book Review: Gambling on Development: Why Some Countries Win and Others Lose by Stefan Dercon</a>.” <i>LSE Review of Books</i>, September 14, 2022. <span class="tag free">Free</span></dd>
+    <dd>“<a href="https://www.economist.com/briefing/2022/11/17/what-sam-bankman-frieds-downfall-means-for-effective-altruism">What Sam Bankman-Fried’s Downfall Means for Effective Altruism</a>.” <i>The Economist</i>, November 17, 2022. </dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, February 10</h4>
 <dl class="readings">
   <dt>Scholarly reading, counterpoint to Singer</dt>
   <dd>Leif Wenar, “<a href="https://academic.oup.com/book/34412?login=true">Poverty Is No Pond: Challenges for the Affluent</a>,” in <i>Giving Well: The Ethics of Philanthropy</i>, ed. Patricia Illingworth, Thomas Pogge &amp; Leif Wenar (Oxford: Oxford University Press, 2011), 104–132. <a class="alt" href="https://files.givewell.org/files/DWDA%202009/Interventions/Wenar%202010.pdf">Free copy</a></dd>
   <dt>Scholarly reading</dt>
   <dd>Axel Dreher, Andreas Fuchs, Bradley Parks, Austin Strange &amp; Michael J. Tierney, “<a href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_cambridge_corebooks_9781108564496_CN_bp_7">Paving the Way to Growth and Development? The Socioeconomic Impacts of Chinese Development Projects</a>,” in <i>Banking on Beijing: The Aims and Impacts of China’s Overseas Development Program</i> (Cambridge: Cambridge University Press, 2022), chapter 7, 192–246. <a class="tag lib" href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_cambridge_corebooks_9781108564496_CN_bp_7" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Leif Wenar, “<a href="https://www.wired.com/story/deaths-of-effective-altruism/">The Deaths of Effective Altruism</a>.” <i>Wired</i>, March 27, 2024. </dd>
-  <dd>Justin Yifu Lin &amp; Yan Wang, “<a href="https://www.nse.pku.edu.cn/en/Insights/959a1174bda140608137d4d5576084d0.htm">Development Finance Must Shift Away from Aid</a>.” <i>Project Syndicate</i>, October 31, 2025. <span class="tag free">Free</span></dd>
-  <dd>Abhijit V. Banerjee &amp; Esther Duflo, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781586487980&amp;vid=01NYU_INST:NYU">Poor Economics: A Radical Rethinking of the Way to Fight Global Poverty</a></i> (New York: PublicAffairs, 2011), chapter 1, “Think Again, Again.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781586487980&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Dambisa Moyo, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780374139568&amp;vid=01NYU_INST:NYU">Dead Aid: Why Aid Is Not Working and How There Is a Better Way for Africa</a></i> (New York: Farrar, Straus and Giroux, 2009), chapter 3, “Aid Is Not Working.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780374139568&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dd>Daniel Handel, “<a href="https://www.nationalaffairs.com/publications/detail/reforming-foreign-assistance">Reforming Foreign Assistance</a>.” <i>National Affairs</i>, no. 68 (Summer 2026). <span class="tag free">Free</span></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(5)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Leif Wenar, “<a href="https://www.wired.com/story/deaths-of-effective-altruism/">The Deaths of Effective Altruism</a>.” <i>Wired</i>, March 27, 2024. </dd>
+    <dd>Justin Yifu Lin &amp; Yan Wang, “<a href="https://www.nse.pku.edu.cn/en/Insights/959a1174bda140608137d4d5576084d0.htm">Development Finance Must Shift Away from Aid</a>.” <i>Project Syndicate</i>, October 31, 2025. <span class="tag free">Free</span></dd>
+    <dd>Abhijit V. Banerjee &amp; Esther Duflo, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781586487980&amp;vid=01NYU_INST:NYU">Poor Economics: A Radical Rethinking of the Way to Fight Global Poverty</a></i> (New York: PublicAffairs, 2011), chapter 1, “Think Again, Again.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781586487980&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+    <dt>Popular reading</dt>
+    <dd>Dambisa Moyo, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780374139568&amp;vid=01NYU_INST:NYU">Dead Aid: Why Aid Is Not Working and How There Is a Better Way for Africa</a></i> (New York: Farrar, Straus and Giroux, 2009), chapter 3, “Aid Is Not Working.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780374139568&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+    <dd>Daniel Handel, “<a href="https://www.nationalaffairs.com/publications/detail/reforming-foreign-assistance">Reforming Foreign Assistance</a>.” <i>National Affairs</i>, no. 68 (Summer 2026). <span class="tag free">Free</span></dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(4)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd><span class="item">Natalie Cargill, “<a href="https://www.ted.com/talks/natalie_cargill_how_to_solve_the_world_s_biggest_problems">How to Solve the World’s Biggest Problems</a>.” TED2023, 17 min.</span><span class="item">Rory Stewart, “<a href="https://www.ted.com/talks/rory_stewart_to_end_extreme_poverty_give_cash_not_advice">To End Extreme Poverty, Give Cash, Not Advice</a>.” TED2024, 13 min.</span></dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><span class="item"><i>Philosophy Bites</i>, “<a href="https://philosophybites.libsyn.com/webpage/2025/10/05">David Edmonds on Peter Singer’s Shallow Pond Thought Experiment</a>,” October 5, 2025, 19 min.</span><span class="item"><i>Interesting Times with Ross Douthat</i>, “<a href="https://podcasts.apple.com/us/podcast/id1438024613">The DOGE Alum Asking if Foreign Aid Is America’s Problem</a>,” with Jeremy Lewin, July 31, 2025, 47 min (on Apple Podcasts).</span></dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">7 questions</span></summary>
+      <summary>For discussion <span class="count">(7 questions)</span></summary>
       <ol>
         <li>Singer argues that if we can prevent something very bad without giving up anything of comparable moral importance, we ought to do it. Do you accept this principle? If you do, what follows for how you live?</li>
         <li>Singer says that distance makes no moral difference: a child far away matters as much as a child drowning in front of you. Can you think of a good reason why distance might matter?</li>
@@ -650,27 +734,37 @@ footer p { margin: 0; }
   <dd>Thomas Pogge, “<a href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_proquest_miscellaneous_60595965">World Poverty and Human Rights</a>.” <i>Ethics &amp; International Affairs</i> 19, no. 1 (2005): 1–7. <a class="tag lib" href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_proquest_miscellaneous_60595965" title="Open in NYU Libraries">NYU Libraries</a></dd>
   <dt>Scholarly reading, counterpoint to Pogge</dt>
   <dd>Mathias Risse, “<a href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_proquest_miscellaneous_60704192">Do We Owe the Global Poor Assistance or Rectification?</a>” <i>Ethics &amp; International Affairs</i> 19, no. 1 (2005): 9–18. <a class="tag lib" href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_proquest_miscellaneous_60704192" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Joe Studwell, <i><a href="https://groveatlantic.com/book/how-africa-works/">How Africa Works: Success and Failure on the World’s Last Developmental Frontier</a></i> (New York: Atlantic Monthly Press, 2026), chapter 5, “Mauritius: Something Right in Paradise.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780802158437&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Popular reading</dt>
+    <dd>Joe Studwell, <i><a href="https://groveatlantic.com/book/how-africa-works/">How Africa Works: Success and Failure on the World’s Last Developmental Frontier</a></i> (New York: Atlantic Monthly Press, 2026), chapter 5, “Mauritius: Something Right in Paradise.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780802158437&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, February 17</h4>
 <dl class="readings">
   <dt>Scholarly reading</dt>
   <dd>World Bank, <i><a href="https://hdl.handle.net/10986/42211">Poverty, Prosperity, and Planet Report 2024: Pathways Out of the Polycrisis</a></i> (Washington, DC: World Bank, 2024), chapter 1. <span class="tag free">Free</span></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>William Easterly, “<a href="https://www.wsj.com/arts-culture/books/how-africa-works-review-policies-and-prosperity-64db0af4?st=PtR5tL&amp;reflink=desktopwebshare_permalink">‘How Africa Works’ Review: Policies and Prosperity</a>.” <i>Wall Street Journal</i>, February 2026. A review of Joe Studwell, <i>How Africa Works: Success and Failure on the World’s Last Developmental Frontier</i> (2026). </dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Popular reading</dt>
+    <dd>William Easterly, “<a href="https://www.wsj.com/arts-culture/books/how-africa-works-review-policies-and-prosperity-64db0af4?st=PtR5tL&amp;reflink=desktopwebshare_permalink">‘How Africa Works’ Review: Policies and Prosperity</a>.” <i>Wall Street Journal</i>, February 2026. A review of Joe Studwell, <i>How Africa Works: Success and Failure on the World’s Last Developmental Frontier</i> (2026). </dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(4)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd><span class="item"><i>The Economist</i>, “<a href="https://www.youtube.com/watch?v=nA_p4--ZFIo">Instagram Playboy Is Also the Vice-President of Equatorial Guinea</a>.” October 2017.</span><span class="item">Macdonald-Laurier Institute, <i>Inside Policy Talks</i>, “<a href="https://www.youtube.com/watch?v=ERIIpS3sD7o">An Honest Conversation About Colonialism: Nigel Biggar</a>.” August 1, 2025.</span></dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><span class="item"><i>The Economics Show with Soumaya Keynes</i>, “<a href="https://podcasts.apple.com/us/podcast/can-african-countries-mimic-asias-economic-success/id1746352576?i=1000769022395">Can African Countries Mimic Asia’s Economic Success? With Joe Studwell</a>,” <i>Financial Times</i>, May 21, 2026, 30 min.</span><span class="item"><i>Hayek Program Podcast</i>, “<a href="https://www.youtube.com/watch?v=01IRdUnfa_k">Violent Saviors: A Conversation With Bill Easterly</a>,” Mercatus Center, Peter Boettke with William Easterly, April 29, 2026, 58 min.</span></dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">5 questions</span></summary>
+      <summary>For discussion <span class="count">(5 questions)</span></summary>
       <ol>
         <li>Pogge argues that rich countries are not merely failing to help the global poor but are harming them, through the global rules they impose. What evidence does he give, and is it convincing?</li>
         <li>Pogge rests his case on a duty not to harm, rather than a duty to help. Why does he think this difference matters?</li>
@@ -693,29 +787,39 @@ footer p { margin: 0; }
   <dd>Leif Wenar, “<a href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_cambridge_journals_10_1017_S0892679410000067">Clean Trade in Natural Resources</a>.” <i>Ethics &amp; International Affairs</i> 25, no. 1 (2011): 27–39. <a class="tag lib" href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_cambridge_journals_10_1017_S0892679410000067" title="Open in NYU Libraries">NYU Libraries</a></dd>
   <dt>Scholarly reading, counterpoint to Wenar</dt>
   <dd>John Ghazvinian, “<a href="https://www.cato-unbound.org/2008/05/14/john-ghazvinian/wenar-proposal-vs-realpolitik/">The Wenar Proposal vs. Realpolitik</a>.” <i>Cato Unbound</i>, May 14, 2008. <span class="tag free">Free</span></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Terry Lynn Karl, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Paradox%20of%20Plenty%20Oil%20Booms%20and%20Petro-States%20Karl&amp;vid=01NYU_INST:NYU">The Paradox of Plenty: Oil Booms and Petro-States</a></i> (Berkeley: University of California Press, 1997), chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Paradox%20of%20Plenty%20Oil%20Booms%20and%20Petro-States%20Karl&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Terry Lynn Karl, <i><a href="https://doi.org/10.1525/9780520918696">The Paradox of Plenty: Oil Booms and Petro-States</a></i> (Berkeley: University of California Press, 1997), preface and chapter 1.</dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, February 24</h4>
 <dl class="readings">
   <dt>Scholarly reading</dt>
   <dd>Geoffrey Swenson &amp; Moritz Schmoll, “<a href="https://doi.org/10.1017/gov.2026.10065">Ballots over Barrels: Oil, Democracy, and Conflict in Guyana</a>.” <i>Government and Opposition</i> 61 (2026): e39. <span class="tag free">Free</span><a class="alt" href="https://openaccess.city.ac.uk/id/eprint/38056/">Open-access copy</a></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Pauline Jones Luong &amp; Erika Weinthal, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Oil%20Is%20Not%20a%20Curse%20Jones%20Luong%20Weinthal&amp;vid=01NYU_INST:NYU">Oil Is Not a Curse: Ownership Structure and Institutions in Soviet Successor States</a></i> (Cambridge: Cambridge University Press, 2010), chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Oil%20Is%20Not%20a%20Curse%20Jones%20Luong%20Weinthal&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Roxanna Vigil &amp; Diana Roy, “<a href="https://www.cfr.org/articles/how-guyanas-oil-boom-will-reshape-energy-security">How Guyana’s Oil Boom Will Reshape Energy Security</a>.” Council on Foreign Relations, 2026. <span class="tag free">Free</span></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(2)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Pauline Jones Luong &amp; Erika Weinthal, <i><a href="https://www.cambridge.org/core/product/identifier/CBO9780511779435A009/type/BOOK_PART">Oil Is Not a Curse: Ownership Structure and Institutions in Soviet Successor States</a></i> (Cambridge: Cambridge University Press, 2010), chapter 1, “Rethinking the Resource Curse: Ownership Structure and Institutions in Mineral-Rich States,” 1–30.</dd>
+    <dt>Popular reading</dt>
+    <dd>Roxanna Vigil &amp; Diana Roy, “<a href="https://www.cfr.org/articles/how-guyanas-oil-boom-will-reshape-energy-security">How Guyana’s Oil Boom Will Reshape Energy Security</a>.” Council on Foreign Relations, 2026. <span class="tag free">Free</span></dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(2)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd><i>The New York Times</i>, Visual Investigations, “<a href="https://www.youtube.com/watch?v=hDTCHdcPYTQ">How a Mysterious Ship Helps North Korea Evade Oil Sanctions</a>.” March 2021.</dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><i>Americas Quarterly Podcast</i>, “<a href="https://www.americasquarterly.org/article/aq-podcast-guyana-oil-and-the-resource-curse/">Guyana, Oil and the Resource Curse</a>,” January 25, 2024, 28 min.</dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">5 questions</span></summary>
+      <summary>For discussion <span class="count">(5 questions)</span></summary>
       <ol>
         <li>Wenar argues that buying oil or minerals from regimes that take them without the people’s consent is like buying stolen goods. Is that comparison fair?</li>
         <li>What exactly does Wenar want importing countries to do, and who would bear the costs?</li>
@@ -738,9 +842,14 @@ footer p { margin: 0; }
   <dd>David Miller, “<a href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_wiley_ebooks_10_1002_9781394268054_ch24_ch24">Immigration: The Case for Limits</a>,” in <i>Contemporary Debates in Applied Ethics</i>, ed. Andrew I. Cohen &amp; Christopher Heath Wellman (Malden, MA: Blackwell, 2005), 193–206. <a class="tag lib" href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_wiley_ebooks_10_1002_9781394268054_ch24_ch24" title="Open in NYU Libraries">NYU Libraries</a></dd>
   <dt>Scholarly reading, counterpoint to Miller</dt>
   <dd>Chandran Kukathas, “<a href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_wiley_ebooks_10_1002_9781394268054_ch25_ch25">The Case for Open Immigration</a>,” in <i>Contemporary Debates in Applied Ethics</i>, ed. Andrew I. Cohen &amp; Christopher Heath Wellman (Malden, MA: Blackwell, 2005), 207–220. <a class="tag lib" href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_wiley_ebooks_10_1002_9781394268054_ch25_ch25" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Sarah Song, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Immigration%20and%20Democracy%20Sarah%20Song&amp;vid=01NYU_INST:NYU">Immigration and Democracy</a></i> (New York: Oxford University Press, 2018), chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Immigration%20and%20Democracy%20Sarah%20Song&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Sarah Song, <i><a href="https://academic.oup.com/book/4570">Immigration and Democracy</a></i> (New York: Oxford University Press, 2018), chapter 1, “Introduction.”</dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, March 3</h4>
 <dl class="readings">
   <dt>Scholarly reading</dt>
@@ -749,20 +858,25 @@ footer p { margin: 0; }
   <dd>Ryan Pevnick, “<a href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_proquest_miscellaneous_59887756">An Exchange: The Morality of Immigration</a>.” <i>Ethics &amp; International Affairs</i>, October 8, 2008. <a class="tag lib" href="https://search.library.nyu.edu/permalink/01NYU_INST/1e86n5m/cdi_proquest_miscellaneous_59887756" title="Open in NYU Libraries">NYU Libraries</a></dd>
   <dt>Scholarly reading</dt>
   <dd>World Bank, <i><a href="https://hdl.handle.net/10986/39696">World Development Report 2023: Migrants, Refugees, and Societies</a></i> (Washington, DC: World Bank, 2023), overview. <span class="tag free">Free</span></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Christopher Caldwell, “<a href="https://claremontreviewofbooks.com/wp-content/uploads/2025/08/Caldwell.pdf">Land’s End: Mass Migration Has Radicalized the United Kingdom</a>.” <i>Claremont Review of Books</i> 25, no. 3 (Summer 2025). <span class="tag free">Free</span></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Popular reading</dt>
+    <dd>Christopher Caldwell, “<a href="https://claremontreviewofbooks.com/wp-content/uploads/2025/08/Caldwell.pdf">Land’s End: Mass Migration Has Radicalized the United Kingdom</a>.” <i>Claremont Review of Books</i> 25, no. 3 (Summer 2025). <span class="tag free">Free</span></dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(2)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd>CBS New York (Marcia Kramer), “<a href="https://www.cbsnews.com/newyork/video/mayor-says-cost-to-care-for-asylum-seekers-has-grown-to-12-billion/">Mayor Says Cost to Care for Asylum Seekers Has Grown to $12 Billion</a>.” August 9, 2023, 3 min.</dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><i>The American Compass Podcast</i>, “<a href="https://podcasts.apple.com/us/podcast/the-american-compass-podcast/id1527463667">Somewheres and Anywheres with David Goodhart</a>,” with Oren Cass, October 31, 2025, 49 min.</dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">6 questions</span></summary>
+      <summary>For discussion <span class="count">(6 questions)</span></summary>
       <ol>
         <li>Miller defends a state’s right to limit immigration. What reasons does he give, and which is strongest?</li>
         <li>Kukathas argues that immigration controls are hard to reconcile with liberal commitments to freedom and equality. Is he right?</li>
@@ -806,31 +920,41 @@ footer p { margin: 0; }
   <dd>Gary J. Bass, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Freedom%E2%80%99s%20Battle%20The%20Origins%20of%20Humanitarian%20Intervention&amp;vid=01NYU_INST:NYU">Freedom’s Battle: The Origins of Humanitarian Intervention</a></i> (New York: Knopf, 2008), chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Freedom%E2%80%99s%20Battle%20The%20Origins%20of%20Humanitarian%20Intervention&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
   <dt>Scholarly reading</dt>
   <dd>Michael Walzer, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Walzer%20Thinking%20Politically%20Essays%20in%20Political%20Theory&amp;vid=01NYU_INST:NYU">The Argument About Humanitarian Intervention</a>,” in <i>Thinking Politically: Essays in Political Theory</i> (New Haven: Yale University Press, 2007), chapter 14. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Walzer%20Thinking%20Politically%20Essays%20in%20Political%20Theory&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Martha Finnemore, <i><a href="https://muse.jhu.edu/book/68329">The Purpose of Intervention: Changing Beliefs about the Use of Force</a></i> (Ithaca: Cornell University Press, 2003), chapter 3, “Changing Norms of Humanitarian Intervention,” 52–84. </dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Martha Finnemore, <i><a href="https://muse.jhu.edu/book/68329">The Purpose of Intervention: Changing Beliefs about the Use of Force</a></i> (Ithaca: Cornell University Press, 2003), chapter 3, “Changing Norms of Humanitarian Intervention,” 52–84. </dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, March 24</h4>
 <dl class="readings">
   <dt>Scholarly reading</dt>
   <dd>Alexander B. Downes, “<a href="https://www.bostonreview.net/forum/downes-regime-change/">Regime Change Doesn’t Work</a>.” <i>Boston Review</i> 36, no. 5 (September/October 2011). <span class="tag free">Free</span></dd>
   <dt>Scholarly reading</dt>
   <dd>Courtney J. Fung, “<a href="https://www.usip.org/publications/2016/06/china-and-responsibility-protect-opposition-advocacy">China and the Responsibility to Protect: From Opposition to Advocacy</a>.” United States Institute of Peace, Peace Brief 205, June 2016. <span class="tag free">Free</span></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Alexander B. Downes, <i><a href="https://ebookcentral.proquest.com/lib/nyulibrary-ebooks/detail.action?docID=6513156">Catastrophic Success: Why Foreign-Imposed Regime Change Goes Wrong</a></i> (Ithaca, NY: Cornell University Press, 2021), introduction. <a class="tag lib" href="https://ebookcentral.proquest.com/lib/nyulibrary-ebooks/detail.action?docID=6513156" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Robert D. Kaplan, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780300263862&amp;vid=01NYU_INST:NYU">The Tragic Mind: Fear, Fate, and the Burden of Power</a></i> (New Haven: Yale University Press, 2023), chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780300263862&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(2)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Alexander B. Downes, <i><a href="https://ebookcentral.proquest.com/lib/nyulibrary-ebooks/detail.action?docID=6513156">Catastrophic Success: Why Foreign-Imposed Regime Change Goes Wrong</a></i> (Ithaca, NY: Cornell University Press, 2021), introduction. <a class="tag lib" href="https://ebookcentral.proquest.com/lib/nyulibrary-ebooks/detail.action?docID=6513156" title="Open in NYU Libraries">NYU Libraries</a></dd>
+    <dt>Popular reading</dt>
+    <dd>Robert D. Kaplan, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780300263862&amp;vid=01NYU_INST:NYU">The Tragic Mind: Fear, Fate, and the Burden of Power</a></i> (New Haven: Yale University Press, 2023), preface and chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780300263862&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(2)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd>Susanne Buckley-Zistel, “<a href="https://www.ted.com/talks/susanne_buckley_zistel_what_caused_the_rwandan_genocide">What Caused the Rwandan Genocide?</a>” TED-Ed, June 2023, 6 min.</dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><i>Power Problems</i>, “<a href="https://www.cato.org/multimedia/power-problems/regime-change-war-iran">A Regime Change War in Iran?</a>” Cato Institute, with Rosemary Kelanic, June 24, 2025, 43 min.</dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">6 questions</span></summary>
+      <summary>For discussion <span class="count">(6 questions)</span></summary>
       <ol>
         <li>Bass traces humanitarian intervention back to the nineteenth century. What part did newspapers and public opinion play in those early cases?</li>
         <li>Walzer argues that intervention is justified when a government commits acts that shock the conscience of humankind, such as massacre. Where would you draw that line?</li>
@@ -859,23 +983,28 @@ footer p { margin: 0; }
   <dd>Bryan Caplan, “<a href="https://www.econlib.org/archives/2011/03/a_quick_case_fo.html">A Quick Case for Charter Cities: Memo to the Gates Foundation</a>.” <i>EconLog</i>, March 22, 2011. <span class="tag free">Free</span></dd>
   <dt>Scholarly reading</dt>
   <dd>Deborah Brautigam &amp; Tang Xiaoyang, “<a href="https://doi.org/10.1017/S0022278X10000649">African Shenzhen: China’s Special Economic Zones in Africa</a>.” <i>Journal of Modern African Studies</i> 49, no. 1 (2011): 27–54. </dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Rahul Sagar, “<a href="https://doi.org/10.1111/jopp.12089">Are Charter Cities Legitimate?</a>” <i>Journal of Political Philosophy</i> 24, no. 4 (2016): 509–529. <a class="alt" href="https://nyuad.nyu.edu/content/dam/nyuad/faculty/social-science/rahul-sagar/publications/Sagar-2016-Journal_of_Political_Philosophy-2.pdf">Free copy</a></dd>
-  <dd>Lotta Moberg, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Political%20Economy%20of%20Special%20Economic%20Zones%20Moberg&amp;vid=01NYU_INST:NYU">The Political Economy of Special Economic Zones: Concentrating Economic Development</a></i> (London: Routledge, 2017), chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Political%20Economy%20of%20Special%20Economic%20Zones%20Moberg&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Rachel Corbett, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20For-Profit%20City%20That%20Might%20Come%20Crashing%20Down%20Corbett&amp;vid=01NYU_INST:NYU">The For-Profit City That Might Come Crashing Down</a>.” <i>New York Times Magazine</i>, August 28, 2024. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20For-Profit%20City%20That%20Might%20Come%20Crashing%20Down%20Corbett&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(3)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Rahul Sagar, “<a href="https://doi.org/10.1111/jopp.12089">Are Charter Cities Legitimate?</a>” <i>Journal of Political Philosophy</i> 24, no. 4 (2016): 509–529. <a class="alt" href="https://nyuad.nyu.edu/content/dam/nyuad/faculty/social-science/rahul-sagar/publications/Sagar-2016-Journal_of_Political_Philosophy-2.pdf">Free copy</a></dd>
+    <dd>Lotta Moberg, <i><a href="https://www.taylorfrancis.com/books/9780367109264">The Political Economy of Special Economic Zones: Concentrating Economic Development</a></i> (London: Routledge, 2017), the introduction and chapter 2, “Are SEZs Better than the Status Quo? Knowledge and Incentive Problems with SEZs.”</dd>
+    <dt>Popular reading</dt>
+    <dd>Rachel Corbett, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20For-Profit%20City%20That%20Might%20Come%20Crashing%20Down%20Corbett&amp;vid=01NYU_INST:NYU">The For-Profit City That Might Come Crashing Down</a>.” <i>New York Times Magazine</i>, August 28, 2024. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20For-Profit%20City%20That%20Might%20Come%20Crashing%20Down%20Corbett&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(3)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd>Paul Romer, “<a href="https://www.ted.com/talks/paul_romer_why_the_world_needs_charter_cities">Why the World Needs Charter Cities</a>.” TEDGlobal 2009, 18 min.</dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><span class="item"><i>Economics Explored</i>, “<a href="https://economicsexplored.com/2024/04/04/whats-the-future-for-charter-cities-after-the-honduras-zede-controversy-w-jeffrey-mason-charter-cities-institute-ep234/">What’s the Future for Charter Cities after the Honduras ZEDE Controversy?</a>” Gene Tunny with Jeffrey Mason of the Charter Cities Institute, April 4, 2024, 44 min.</span><span class="item"><i>Charter Cities Podcast</i>, “<a href="https://chartercitiesinstitute.org/podcast/charter-cities-podcast-episode-59-lant-pritchett-on-economic-growth-charter-cities-and-state-capability/">Lant Pritchett on Economic Growth, Charter Cities, and State Capability</a>,” Charter Cities Institute, with Kurtis Lockhart, October 25, 2023, 82 min; the discussion of charter cities begins about 45 minutes in.</span></dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">5 questions</span></summary>
+      <summary>For discussion <span class="count">(5 questions)</span></summary>
       <ol>
         <li>Fuller and Romer propose building new cities that run under new rules, sometimes with a foreign partner. What problem are charter cities meant to solve that aid and reform cannot?</li>
         <li>Fuller and Romer point to Hong Kong as a model. What made Hong Kong possible, and could those conditions be created again today?</li>
@@ -903,20 +1032,25 @@ footer p { margin: 0; }
 <dl class="readings">
   <dt>Scholarly reading</dt>
   <dd>Michael Hechter, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Alien%20Rule%20Hechter&amp;vid=01NYU_INST:NYU">Alien Rule</a></i> (New York: Cambridge University Press, 2013), chapters 1 and 2. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Alien%20Rule%20Hechter&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Georges A. Fauriol &amp; Mary Speck, “<a href="https://www.csis.org/analysis/can-bukeles-show-force-bring-peace-haiti">Can Bukele’s Show of Force Bring Peace to Haiti?</a>” Center for Strategic and International Studies, November 2026. <span class="tag free">Free</span></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Popular reading</dt>
+    <dd>Georges A. Fauriol &amp; Mary Speck, “<a href="https://www.csis.org/analysis/can-bukeles-show-force-bring-peace-haiti">Can Bukele’s Show of Force Bring Peace to Haiti?</a>” Center for Strategic and International Studies, November 2026. <span class="tag free">Free</span></dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(2)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd>The New York Times, “<a href="https://www.youtube.com/watch?v=IGodo0M9QPU">Inside the Gang Suppression Force Promising Change in Haiti</a>.” October 19, 2026.</dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><i>Today’s Battlegrounds with H.R. McMaster</i>, “<a href="https://www.hoover.org/research/haiti-aid-trade-prime-minister-alix-didier-fils-aime">Haiti: From Aid to Trade with Prime Minister Alix Didier Fils-Aimé</a>,” Hoover Institution, April 8, 2026, 36 min.</dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">5 questions</span></summary>
+      <summary>For discussion <span class="count">(5 questions)</span></summary>
       <ol>
         <li>Krasner argues that the usual rules of sovereignty leave the world with too few options for dealing with collapsed and failing states. What alternatives does he propose?</li>
         <li>Krasner’s shared sovereignty would be voluntary on paper. Can an agreement between a collapsed state and a powerful outsider ever be truly voluntary?</li>
@@ -939,31 +1073,41 @@ footer p { margin: 0; }
   <dd>James D. Fearon &amp; David D. Laitin, “<a href="https://doi.org/10.1162/0162288041588296">Neotrusteeship and the Problem of Weak States</a>.” <i>International Security</i> 28, no. 4 (2004): 5–43. </dd>
   <dt>Scholarly reading</dt>
   <dd>Shogo Suzuki, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Handbook%20of%20China%E2%80%99s%20International%20Relations%20Breslin&amp;vid=01NYU_INST:NYU">Chinese Peacekeeping Operations</a>,” in <i>A Handbook of China’s International Relations</i>, ed. Shaun Breslin (London: Routledge, 2010). <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Handbook%20of%20China%E2%80%99s%20International%20Relations%20Breslin&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Virginia Page Fortna, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Does%20Peacekeeping%20Work%20Fortna&amp;vid=01NYU_INST:NYU">Does Peacekeeping Work? Shaping Belligerents’ Choices after Civil War</a></i> (Princeton: Princeton University Press, 2008), chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Does%20Peacekeeping%20Work%20Fortna&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Virginia Page Fortna, <i><a href="https://www.jstor.org/stable/j.ctt7sv7j">Does Peacekeeping Work? Shaping Belligerents’ Choices after Civil War</a></i> (Princeton: Princeton University Press, 2008), chapter 7, “Conclusion and Implications.”</dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, April 14</h4>
 <dl class="readings">
   <dt>Scholarly reading, counterpoint to Fearon &amp; Laitin</dt>
   <dd>David A. Lake &amp; Christopher J. Fariss, “<a href="https://doi.org/10.1111/gove.12066">Why International Trusteeship Fails: The Politics of External Authority in Areas of Limited Statehood</a>.” <i>Governance</i> 27, no. 4 (2014): 569–587. </dd>
   <dt>Scholarly reading</dt>
   <dd>William Bain, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Rethinking%20Ethical%20Foreign%20Policy%20Pitfalls%20Possibilities%20and%20Paradoxes&amp;vid=01NYU_INST:NYU">Trusteeship and Contemporary International Society</a>,” in <i>Rethinking Ethical Foreign Policy: Pitfalls, Possibilities and Paradoxes</i>, ed. David Chandler &amp; Volker Heins (London: Routledge, 2007). <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Rethinking%20Ethical%20Foreign%20Policy%20Pitfalls%20Possibilities%20and%20Paradoxes&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Séverine Autesserre, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Frontlines%20of%20Peace%20Autesserre&amp;vid=01NYU_INST:NYU">The Frontlines of Peace: An Insider’s Guide to Changing the World</a></i> (New York: Oxford University Press, 2021), introduction. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Frontlines%20of%20Peace%20Autesserre&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Marko Prelec &amp; Bernhard Knoll-Tudor, “<a href="https://foreignpolicy.com/2025/11/14/bosnia-dayton-accords-anniversary-protectorate-forever/">The Forever Protectorate</a>.” <i>Foreign Policy</i>, November 14, 2025. </dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(2)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Séverine Autesserre, <i><a href="https://academic.oup.com/book/39745">The Frontlines of Peace: An Insider’s Guide to Changing the World</a></i> (New York: Oxford University Press, 2021), preface, “War, Hope, and Peace,” and chapter 3, “Insiders and Outsiders.”</dd>
+    <dt>Popular reading</dt>
+    <dd>Marko Prelec &amp; Bernhard Knoll-Tudor, “<a href="https://foreignpolicy.com/2025/11/14/bosnia-dayton-accords-anniversary-protectorate-forever/">The Forever Protectorate</a>.” <i>Foreign Policy</i>, November 14, 2025. </dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(2)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd>United Nations, “<a href="https://media.un.org/avlibrary/en/asset/d205/d2056050">Fear and Hope in Cambodia</a>.” Directed by Isabelle Abric, written and narrated by William Shawcross, 1993, 56 min. The UN Transitional Authority in Cambodia, from the Paris Peace Agreement to the 1993 election and the new constitution.</dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><i>The Horn</i>, “<a href="https://www.crisisgroup.org/africa/horn-africa/peacekeeping-dying-long-live-peacekeeping">Peacekeeping Is Dying. Long Live Peacekeeping?</a>” International Crisis Group, August 7, 2025, 31 min.</dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">5 questions</span></summary>
+      <summary>For discussion <span class="count">(5 questions)</span></summary>
       <ol>
         <li>Fearon and Laitin describe a new form of trusteeship, which they call neotrusteeship, in which international actors take over parts of governing after a conflict. What problems do they think it must solve to work?</li>
         <li>Suzuki examines China’s growing role in UN peacekeeping. Why has China taken on this role, and does it change what trusteeship might look like?</li>
@@ -986,27 +1130,37 @@ footer p { margin: 0; }
   <dd>Larry Diamond, “<a href="https://escholarship.org/uc/item/7bv4b2w1">Can the Whole World Become Democratic? Democracy, Development, and International Policies</a>.” Center for the Study of Democracy, University of California, Irvine, April 17, 2003. <span class="tag free">Free</span></dd>
   <dt>Popular reading</dt>
   <dd>Fareed Zakaria, “<a href="https://www.jstor.org/stable/20048274">The Rise of Illiberal Democracy</a>.” <i>Foreign Affairs</i> 76, no. 6 (November/December 1997): 22–43. <span class="tag classic">Classic</span><a class="alt" href="https://fareedzakaria.com/columns/1997/11/01/the-rise-of-illiberal-democracy">Free copy</a></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Nancy Bermeo, “<a href="https://doi.org/10.1353/jod.2016.0012">On Democratic Backsliding</a>.” <i>Journal of Democracy</i> 27, no. 1 (2016): 5–19.</dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Nancy Bermeo, “<a href="https://doi.org/10.1353/jod.2016.0012">On Democratic Backsliding</a>.” <i>Journal of Democracy</i> 27, no. 1 (2016): 5–19.</dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, April 21</h4>
 <dl class="readings">
   <dt>Scholarly reading</dt>
   <dd>Daniel A. Bell, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20China%20Model%20Political%20Meritocracy%20and%20the%20Limits%20of%20Democracy&amp;vid=01NYU_INST:NYU">The China Model: Political Meritocracy and the Limits of Democracy</a></i> (Princeton: Princeton University Press, 2015), chapter 1. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20China%20Model%20Political%20Meritocracy%20and%20the%20Limits%20of%20Democracy&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Walter Russell Mead, “<a href="https://www.wsj.com/opinion/why-democracy-is-in-retreat-advocates-invert-its-meaning-to-claim-partisan-losses-as-undemocratic-22ceee2d">Why Democracy Is in Retreat</a>.” <i>Wall Street Journal</i>, May 20, 2025. </dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(1)</span></summary>
+  <dl class="readings">
+    <dt>Popular reading</dt>
+    <dd>Walter Russell Mead, “<a href="https://www.wsj.com/opinion/why-democracy-is-in-retreat-advocates-invert-its-meaning-to-claim-partisan-losses-as-undemocratic-22ceee2d">Why Democracy Is in Retreat</a>.” <i>Wall Street Journal</i>, May 20, 2025. </dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(3)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
-        <dd><span class="item">Robert Guest of <i>The Economist</i>, “<a href="https://mishcon.com/news/tv/now-and-next-can-democracy-last-forever">Can Democracy Last Forever?</a>” Mishcon de Reya, <i>Now &amp; Next</i>, October 17, 2024, 9 min.</span><span class="item">Eric X. Li, “<a href="https://www.ted.com/talks/eric_x_li_a_tale_of_two_political_systems">A Tale of Two Political Systems</a>.” TEDGlobal 2013, 21 min.</span><span class="item">Yasheng Huang, “<a href="https://www.ted.com/talks/yasheng_huang_does_democracy_stifle_economic_growth">Does Democracy Stifle Economic Growth?</a>” TEDGlobal 2011, 19 min. A reply to the case for one-party rule.</span></dd>
+        <dd><span class="item">Eric X. Li, “<a href="https://www.ted.com/talks/eric_x_li_a_tale_of_two_political_systems">A Tale of Two Political Systems</a>.” TEDGlobal 2013, 21 min.</span><span class="item">Yasheng Huang, “<a href="https://www.ted.com/talks/yasheng_huang_does_democracy_stifle_economic_growth">Does Democracy Stifle Economic Growth?</a>” TEDGlobal 2011, 19 min. A reply to the case for one-party rule.</span></dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><i>Democracy Paradox</i>, “<a href="https://democracyparadox.com/2025/09/17/susan-stokes-on-democratic-backsliders/">Susan Stokes on Democratic Backsliders</a>,” September 17, 2025, 42 min.</dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">5 questions</span></summary>
+      <summary>For discussion <span class="count">(5 questions)</span></summary>
       <ol>
         <li>Diamond argues that the whole world can become democratic. What does he think outsiders can do to help?</li>
         <li>Zakaria warns that elections held without constitutional liberalism produce illiberal democracy. Which should come first, elections or the rule of law?</li>
@@ -1033,31 +1187,41 @@ footer p { margin: 0; }
     <h4 class="set">Monday, April 26</h4>
 <dl class="readings">
   <dt>Scholarly reading</dt>
-  <dd>Samantha Custer, Ana Horigoshi &amp; Kelsey Marshall, <i><a href="https://www.aiddata.org/publications/bri-from-the-ground-up">BRI from the Ground Up: Leaders from 129 Countries Evaluate a Decade of Beijing’s Signature Initiative</a></i> (Williamsburg, VA: AidData at William &amp; Mary, 2024). <span class="tag free">Free</span></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Elizabeth C. Economy, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781509537495&amp;vid=01NYU_INST:NYU">The World According to China</a></i> (Cambridge: Polity, 2022), chapter 5, “From Bricks to Bits.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781509537495&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dd>Deborah Brautigam &amp; Meg Rithmire, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Chinese%20Debt%20Trap%20Is%20a%20Myth%20Brautigam%20Rithmire%20Atlantic&amp;vid=01NYU_INST:NYU">The Chinese ‘Debt Trap’ Is a Myth</a>.” <i>The Atlantic</i>, February 6, 2021. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Chinese%20Debt%20Trap%20Is%20a%20Myth%20Brautigam%20Rithmire%20Atlantic&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  <dd>Samantha Custer, Ana Horigoshi &amp; Kelsey Marshall, <i><a href="https://www.aiddata.org/publications/bri-from-the-ground-up">BRI from the Ground Up: Leaders from 129 Countries Evaluate a Decade of Beijing’s Signature Initiative</a></i> (Williamsburg, VA: AidData at William &amp; Mary, 2024). Read the executive summary and sections 3 and 4. <span class="tag free">Free</span></dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(2)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Elizabeth C. Economy, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781509537495&amp;vid=01NYU_INST:NYU">The World According to China</a></i> (Cambridge: Polity, 2022), chapter 5, “From Bricks to Bits.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781509537495&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+    <dd>Deborah Brautigam &amp; Meg Rithmire, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Chinese%20Debt%20Trap%20Is%20a%20Myth%20Brautigam%20Rithmire%20Atlantic&amp;vid=01NYU_INST:NYU">The Chinese ‘Debt Trap’ Is a Myth</a>.” <i>The Atlantic</i>, February 6, 2021. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Chinese%20Debt%20Trap%20Is%20a%20Myth%20Brautigam%20Rithmire%20Atlantic&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, April 28</h4>
 <dl class="readings">
   <dt>Popular reading</dt>
   <dd>Greg Mills, Olusegun Obasanjo, Emily van der Merwe &amp; Hailemariam Desalegn, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Asian%20Aspiration%20Why%20and%20How%20Africa%20Should%20Emulate%20Asia&amp;vid=01NYU_INST:NYU">The Asian Aspiration: Why and How Africa Should Emulate Asia, and What It Should Avoid</a></i> (London: Hurst, 2020), chapters 3 and 11. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,The%20Asian%20Aspiration%20Why%20and%20How%20Africa%20Should%20Emulate%20Asia&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Fareed Zakaria, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Culture%20Is%20Destiny%20A%20Conversation%20with%20Lee%20Kuan%20Yew%20Zakaria&amp;vid=01NYU_INST:NYU">Culture Is Destiny: A Conversation with Lee Kuan Yew</a>.” <i>Foreign Affairs</i> 73, no. 2 (March/April 1994): 109–126. <span class="tag classic">Classic</span><a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Culture%20Is%20Destiny%20A%20Conversation%20with%20Lee%20Kuan%20Yew%20Zakaria&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dd>Joe Studwell, <i><a href="https://groveatlantic.com/book/how-africa-works/">How Africa Works: Success and Failure on the World’s Last Developmental Frontier</a></i> (New York: Atlantic Monthly Press, 2026), chapter 6, “Ethiopia: All in on the Asian Model.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780802158437&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dd>“<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,China%E2%80%99s%20Belt%20and%20Road%20Initiative%20is%20booming%20again%20Economist&amp;vid=01NYU_INST:NYU">China’s Belt and Road Initiative Is Booming Again</a>.” <i>The Economist</i>, November 2025. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,China%E2%80%99s%20Belt%20and%20Road%20Initiative%20is%20booming%20again%20Economist&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(3)</span></summary>
+  <dl class="readings">
+    <dt>Popular reading</dt>
+    <dd>Fareed Zakaria, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Culture%20Is%20Destiny%20A%20Conversation%20with%20Lee%20Kuan%20Yew%20Zakaria&amp;vid=01NYU_INST:NYU">Culture Is Destiny: A Conversation with Lee Kuan Yew</a>.” <i>Foreign Affairs</i> 73, no. 2 (March/April 1994): 109–126. <span class="tag classic">Classic</span><a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Culture%20Is%20Destiny%20A%20Conversation%20with%20Lee%20Kuan%20Yew%20Zakaria&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+    <dd>Joe Studwell, <i><a href="https://groveatlantic.com/book/how-africa-works/">How Africa Works: Success and Failure on the World’s Last Developmental Frontier</a></i> (New York: Atlantic Monthly Press, 2026), chapter 6, “Ethiopia: All in on the Asian Model.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780802158437&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+    <dd>“<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,China%E2%80%99s%20Belt%20and%20Road%20Initiative%20is%20booming%20again%20Economist&amp;vid=01NYU_INST:NYU">China’s Belt and Road Initiative Is Booming Again</a>.” <i>The Economist</i>, November 2025. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,China%E2%80%99s%20Belt%20and%20Road%20Initiative%20is%20booming%20again%20Economist&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(5)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd><span class="item">Zhang Weiwei, “<a href="https://news.cgtn.com/news/2021-06-03/What-is-the-unique-model-behind-China-s-rapid-rise--10NshmTiuPe/index.html">What Is the Unique Model Behind China’s Rapid Rise?</a>” CGTN, <i>The Chinese Way</i>, June 3, 2021, 5 min.</span><span class="item">CNA, “<a href="https://www.youtube.com/watch?v=whRN-CJZDr0">Lee Kuan Yew: In His Own Words</a>.” September 2023, 46 min.</span><span class="item">The Wall Street Journal (George Downs), “<a href="https://www.youtube.com/watch?v=3ALqdqoTYSE">Kenya’s $3.8 Billion Chinese-Built Railway Shows Why Belt and Road Is Being Reworked</a>.” October 14, 2022.</span></dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><span class="item"><i>The China-Global South Podcast</i>, “<a href="https://chinaglobalsouth.com/video/china-foreign-aid-strategy-post-usaid/">What Makes China’s Foreign Aid Different</a>,” December 16, 2025, 28 min.</span><span class="item"><i>Freakonomics Radio</i>, “<a href="https://freakonomics.com/podcast/is-the-u-s-really-less-corrupt-than-china-update/">Is the U.S. Really Less Corrupt Than China? (Update)</a>,” with Yuen Yuen Ang, September 26, 2025 (first aired 2021), 57 min.</span></dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">5 questions</span></summary>
+      <summary>For discussion <span class="count">(5 questions)</span></summary>
       <ol>
         <li>AidData surveyed leaders in 129 countries about China’s Belt and Road Initiative. What do these leaders value about it, and what worries them?</li>
         <li>Do the views of officials and other leaders tell us what ordinary citizens think about Chinese investment in their countries?</li>
@@ -1080,31 +1244,41 @@ footer p { margin: 0; }
   <dd>Jeremy M. Weinstein, “<a href="https://www.cgdev.org/sites/default/files/2731_file_WP57.pdf">Autonomous Recovery and International Intervention in Comparative Perspective</a>.” Center for Global Development, Working Paper 57, April 2005. <span class="tag free">Free</span></dd>
   <dt>Scholarly reading</dt>
   <dd>Edward N. Luttwak, “<a href="https://www.jstor.org/stable/20049362">Give War a Chance</a>.” <i>Foreign Affairs</i> 78, no. 4 (July/August 1999): 36–44. <span class="tag classic">Classic</span></dd>
-  <dt class="opt">Scholarly reading <span class="tag opt">Optional</span></dt>
-  <dd>Stefan Dercon, <i><a href="https://hurstpublishers.com/?p=21076">Gambling on Development: Why Some Countries Win and Others Lose</a></i> (London: Hurst, 2022): the Uganda case in chapter 6, “Kenya, Uganda, and Ghana: Ready for Take-off?”, and the Somaliland case in chapter 8, “Taming Clans of Hyenas: Peace and Economic Deals in South Sudan, Afghanistan, Nepal, Lebanon, and Somaliland.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781787385627&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dd>Sarah G. Phillips, <i><a href="https://search.library.nyu.edu/discovery/search?query=any,contains,When%20There%20Was%20No%20Aid%20Phillips%20Somaliland&amp;vid=01NYU_INST:NYU">When There Was No Aid: War and Peace in Somaliland</a></i> (Ithaca: Cornell University Press, 2020), introduction. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,When%20There%20Was%20No%20Aid%20Phillips%20Somaliland&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
+<details class="optional">
+  <summary>Optional <span class="count">(2)</span></summary>
+  <dl class="readings">
+    <dt>Scholarly reading</dt>
+    <dd>Stefan Dercon, <i><a href="https://hurstpublishers.com/?p=21076">Gambling on Development: Why Some Countries Win and Others Lose</a></i> (London: Hurst, 2022): the Uganda case in chapter 6, “Kenya, Uganda, and Ghana: Ready for Take-off?”, and the Somaliland case in chapter 8, “Taming Clans of Hyenas: Peace and Economic Deals in South Sudan, Afghanistan, Nepal, Lebanon, and Somaliland.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9781787385627&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+    <dd>Sarah G. Phillips, <i><a href="https://muse.jhu.edu/book/73086">When There Was No Aid: War and Peace in Somaliland</a></i> (Ithaca: Cornell University Press, 2020), introduction, “What If We Don’t Intervene?”</dd>
+  </dl>
+</details>
     <h4 class="set">Wednesday, May 5</h4>
 <dl class="readings">
   <dt>Scholarly reading</dt>
-  <dd>Bertelsmann Stiftung, <i><a href="https://bti-project.org/en/reports/country-report/RWA">BTI 2026 Country Report: Rwanda</a></i> (Gütersloh: Bertelsmann Stiftung, 2026). Covers February 2023 to January 2025. <span class="tag free">Free</span><a class="alt" href="https://bti-project.org/fileadmin/api/content/en/downloads/reports/country_report_2026_RWA.pdf">PDF</a></dd>
+  <dd>Bertelsmann Stiftung, <i><a href="https://bti-project.org/en/reports/country-report/RWA">BTI 2026 Country Report: Rwanda</a></i> (Gütersloh: Bertelsmann Stiftung, 2026). Covers February 2023 to January 2025. Read the executive summary, “History and Characteristics of Transformation,” and “Strategic Outlook.” <span class="tag free">Free</span><a class="alt" href="https://bti-project.org/fileadmin/api/content/en/downloads/reports/country_report_2026_RWA.pdf">PDF</a></dd>
   <dt>Popular reading</dt>
   <dd>Joe Studwell, <i><a href="https://groveatlantic.com/book/how-africa-works/">How Africa Works: Success and Failure on the World’s Last Developmental Frontier</a></i> (New York: Atlantic Monthly Press, 2026), chapter 7, “Rwanda: Singapore in Central Africa.” <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,9780802158437&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
-  <dt class="opt">Popular reading <span class="tag opt">Optional</span></dt>
-  <dd>Tom Zoellner, “<a href="https://lareviewofbooks.org/article/the-rwanda-myth/">The Rwanda Myth</a>.” <i>Los Angeles Review of Books</i>, April 3, 2021. A review of Michela Wrong, <i>Do Not Disturb: The Story of a Political Murder and an African Regime Gone Bad</i> (2021). <span class="tag free">Free</span></dd>
-  <dd>Michael Freund &amp; Joel Rubin, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Time%20for%20the%20U%20S%20to%20recognize%20Somaliland%20Freund%20Rubin&amp;vid=01NYU_INST:NYU">Time for the U.S. to Recognize Somaliland</a>.” <i>Washington Times</i>, November 25, 2026. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Time%20for%20the%20U%20S%20to%20recognize%20Somaliland%20Freund%20Rubin&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
 </dl>
-    <div class="extras">
-      <h4>Watch and listen</h4>
+<details class="optional">
+  <summary>Optional <span class="count">(2)</span></summary>
+  <dl class="readings">
+    <dt>Popular reading</dt>
+    <dd>Tom Zoellner, “<a href="https://lareviewofbooks.org/article/the-rwanda-myth/">The Rwanda Myth</a>.” <i>Los Angeles Review of Books</i>, April 3, 2021. A review of Michela Wrong, <i>Do Not Disturb: The Story of a Political Murder and an African Regime Gone Bad</i> (2021). <span class="tag free">Free</span></dd>
+    <dd>Michael Freund &amp; Joel Rubin, “<a href="https://search.library.nyu.edu/discovery/search?query=any,contains,Time%20for%20the%20U%20S%20to%20recognize%20Somaliland%20Freund%20Rubin&amp;vid=01NYU_INST:NYU">Time for the U.S. to Recognize Somaliland</a>.” <i>Washington Times</i>, November 25, 2026. <a class="tag lib" href="https://search.library.nyu.edu/discovery/search?query=any,contains,Time%20for%20the%20U%20S%20to%20recognize%20Somaliland%20Freund%20Rubin&amp;vid=01NYU_INST:NYU" title="Open in NYU Libraries">NYU Libraries</a></dd>
+  </dl>
+</details>
+    <details class="optional media">
+      <summary>Multimedia <span class="count">(3)</span></summary>
       <dl class="readings">
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.25" y="2.75" width="13.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8l4-2.4z" fill="currentColor"/></svg>Watch</dt>
         <dd><span class="item">Paul Kagame interviewed by Richard Quest, “<a href="https://www.cnn.com/videos/world/2021/02/17/rwanda-president-kagame-paul-rusesabagina-trial-richard-quest-qmb-vpx.cnn">CNN Asks Rwandan President About Trial of ‘Hotel Rwanda’ Hero</a>.” CNN, <i>Quest Means Business</i>, February 17, 2021, 7 min.<a class="alt" href="https://www.youtube.com/watch?v=-kBdZSjSwjg">Longer cut on YouTube</a></span><span class="item">The Wall Street Journal, “<a href="https://www.youtube.com/watch?v=S2IwJDm2-kk">66,000 Imprisoned: How El Salvador Is Fighting Gang Violence</a>.” May 2023.</span></dd>
         <dt class="watch"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.75" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3.25" height="5" rx="1.2" fill="currentColor"/></svg>Listen</dt>
         <dd><i>Foreign Podicy</i>, “<a href="https://www.fdd.org/podcasts/recognizing-somaliland/">Recognizing Somaliland</a>,” Foundation for Defense of Democracies, January 2, 2026, 50 min.</dd>
       </dl>
-    </div>
+    </details>
     <details class="discuss">
-      <summary>For discussion <span class="count">7 questions</span></summary>
+      <summary>For discussion <span class="count">(7 questions)</span></summary>
       <ol>
         <li>Weinstein argues that some countries, such as Uganda, recovered from war without international intervention. What allowed them to recover on their own?</li>
         <li>Luttwak argues that outside efforts to stop wars, such as imposed ceasefires and aid to refugees, can make wars last longer. Is he right?</li>
@@ -1132,6 +1306,36 @@ footer p { margin: 0; }
   <p>This syllabus is provisional and may change.</p>
 </footer>
 </div>
+<nav class="rail" aria-label="Jump to a part or week">
+  <div class="rail-group" data-part="1">
+    <a class="rail-part" href="#part-1" aria-label="Part I: Assistance"><span class="full">Part I: Assistance</span><span class="short" aria-hidden="true">I</span></a>
+    <ol>
+      <li><a href="#week-1" title="Week 1: Failed states &amp; why nations fail" aria-label="Week 1: Failed states &amp; why nations fail"><b>1</b><span class="full">Failure</span></a></li>
+      <li><a href="#week-2" title="Week 2: Institutions" aria-label="Week 2: Institutions"><b>2</b><span class="full">Institutions</span></a></li>
+      <li><a href="#week-3" title="Week 3: Foreign aid" aria-label="Week 3: Foreign aid"><b>3</b><span class="full">Aid</span></a></li>
+      <li><a href="#week-4" title="Week 4: Global reform" aria-label="Week 4: Global reform"><b>4</b><span class="full">Reform</span></a></li>
+      <li><a href="#week-5" title="Week 5: The resource curse" aria-label="Week 5: The resource curse"><b>5</b><span class="full">Resources</span></a></li>
+      <li><a href="#week-6" title="Week 6: Immigration" aria-label="Week 6: Immigration"><b>6</b><span class="full">Migration</span></a></li>
+    </ol>
+  </div>
+  <div class="rail-group" data-part="2">
+    <a class="rail-part" href="#part-2" aria-label="Part II: Intervention"><span class="full">Part II: Intervention</span><span class="short" aria-hidden="true">II</span></a>
+    <ol>
+      <li><a href="#week-7" title="Week 7: Humanitarian intervention" aria-label="Week 7: Humanitarian intervention"><b>7</b><span class="full">Force</span></a></li>
+      <li><a href="#week-8" title="Week 8: Charter cities" aria-label="Week 8: Charter cities"><b>8</b><span class="full">Cities</span></a></li>
+      <li><a href="#week-9" title="Week 9: Shared sovereignty" aria-label="Week 9: Shared sovereignty"><b>9</b><span class="full">Sovereignty</span></a></li>
+      <li><a href="#week-10" title="Week 10: Trusteeship" aria-label="Week 10: Trusteeship"><b>10</b><span class="full">Trusteeship</span></a></li>
+      <li><a href="#week-11" title="Week 11: Democratization" aria-label="Week 11: Democratization"><b>11</b><span class="full">Democracy</span></a></li>
+    </ol>
+  </div>
+  <div class="rail-group" data-part="3">
+    <a class="rail-part" href="#part-3" aria-label="Part III: Alternatives"><span class="full">Part III: Alternatives</span><span class="short" aria-hidden="true">III</span></a>
+    <ol>
+      <li><a href="#week-12" title="Week 12: China’s approach" aria-label="Week 12: China’s approach"><b>12</b><span class="full">China</span></a></li>
+      <li><a href="#week-13" title="Week 13: Let them fail?" aria-label="Week 13: Let them fail?"><b>13</b><span class="full">Recovery</span></a></li>
+    </ol>
+  </div>
+</nav>
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1145,6 +1349,41 @@ footer p { margin: 0; }
       try { history.replaceState(null, "", "#" + id); } catch (err) {}
     });
   });
+  var rail = document.querySelector(".rail");
+  var start = document.querySelector(".part");
+  if (rail && start) {
+    var links = Array.prototype.slice.call(rail.querySelectorAll("a"));
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var current = null, ticking = false;
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      rail.classList.toggle("on", start.getBoundingClientRect().top < vh * 0.4);
+      var line = vh * 0.35, idx = -1;
+      for (var i = 0; i < targets.length; i++) {
+        if (targets[i] && targets[i].getBoundingClientRect().top <= line) idx = i;
+      }
+      var next = idx >= 0 ? links[idx] : null;
+      if (next !== current) {
+        if (current) current.removeAttribute("aria-current");
+        if (next) next.setAttribute("aria-current", "true");
+        current = next;
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    links.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        var t = targets[i];
+        if (!t) return;
+        e.preventDefault();
+        t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        try { history.replaceState(null, "", a.getAttribute("href")); } catch (err) {}
+      });
+    });
+    update();
+  }
   var reopened = [];
   window.addEventListener("beforeprint", function () {
     reopened = [];
@@ -1153,6 +1392,41 @@ footer p { margin: 0; }
   window.addEventListener("afterprint", function () {
     reopened.forEach(function (d) { d.open = false; });
     reopened = [];
+  });
+})();
+</script>
+<script>
+(function () {
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [];
+    document.querySelectorAll('details.discuss:not([open]), details.optional:not([open])').forEach(function (d) { d.open = true; opened.push(d); });
+  });
+  window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); });
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (e.boundingClientRect.top < window.innerHeight * 0.45) return;
+      var s = e.target;
+      io.unobserve(s);
+      if (s.parentElement.open) return;
+      s.classList.add('hint');
+      s.addEventListener('animationend', function () { s.classList.remove('hint'); }, { once: true });
+    });
+  }, { rootMargin: '0px 0px -18% 0px', threshold: 1 });
+  document.querySelectorAll('details.discuss > summary, details.optional > summary').forEach(function (s) { io.observe(s); });
+})();
+</script>
+<script>
+(function () {
+  // Open every outside link (readings, videos, podcasts) in a new window; in-page links stay put.
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    a.target = "_blank";
+    var rel = (a.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
+    if (rel.indexOf("noopener") < 0) rel.push("noopener");
+    a.setAttribute("rel", rel.join(" "));
   });
 })();
 </script>
